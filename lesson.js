@@ -30,39 +30,168 @@ const WHY = {
 
 /* ---------- Text you can edit ---------- */
 const FAMILY = [
-  { who: "Auntie", ask: "How many are even planning to come this year?",
-    plan: "Call every household once this month and work out the percentage who say yes.",
-    good: "You quickly know where things stand today.", cost: "Phone time and one or two weekends. Very little money.",
-    bad: "It will not tell you why people stay away, and plans can change." },
-  { who: "Mama", ask: "What is different about the ones who did not come last year?",
-    plan: "List who came and who did not, then ask both groups about travel, money, work and family tension before that reunion. Compare them.",
-    good: "You can look for reasons right away, without waiting for another summer.", cost: "A few weeks of careful conversations. Little money, but a lot of tact.",
-    bad: "People may not remember accurately, or may not want to say the real reason." },
-  { who: "Uncle", ask: "Did the ones who came as children keep coming?",
-    plan: "Use old photos, sign-in sheets and T-shirt orders. Sort relatives by whether they came as children, then count who came as adults.",
-    good: "Years of history are already there, so there is no long wait.", cost: "Time digging through boxes and checking names.",
-    bad: "It only works if the old records exist and are fairly complete." },
-  { who: "Big Cousin", ask: "If people help plan, will they keep showing up?",
-    plan: "Note who is on the committee now and who is not, then check who attends for the next three years.",
-    good: "You see what happens after people get involved.", cost: "Three summers of patience and someone who keeps the list.",
-    bad: "It is slow, people move away, and the helpers may already be the most committed." },
-  { who: "Little Cousin", ask: "Would a phone call work better than the group chat?",
-    plan: "Draw names from a hat. Half get a call and half get the chat message. Compare who says yes.",
-    good: "A fair test of whether the call itself makes the difference.", cost: "Time to make the calls, and enough relatives to compare two groups.",
-    bad: "Relatives talk to each other, and some may feel left out." }
+  {
+    "who": "Auntie",
+    "think": "First, how big is this problem?",
+    "ask": "How many are coming, and how many are not?",
+    "plan": "Calls every household this month and works out the percentage who will attend.",
+    "good": "You know how big the problem is today.",
+    "cost": "A simple count.",
+    "bad": "It will not say why people stay away."
+  },
+  {
+    "who": "Mama",
+    "think": "People without steady work can't afford to come.",
+    "ask": "Was being without a job more common among those who did not come?",
+    "plan": "Compares those who missed most of the last five reunions with those who came to most, asking both about work in those years.",
+    "good": "An answer without waiting for another summer.",
+    "cost": "A few weeks of careful conversations. More time than money.",
+    "bad": "People forget, or may not tell the truth about having work.",
+    "third": [
+      "Health.",
+      "A relative who is often ill may find it hard to keep a job and hard to travel."
+    ]
+  },
+  {
+    "who": "Uncle",
+    "think": "People without steady work can't afford to come.",
+    "ask": "Of those who came three years ago, did those without a job then stop coming more often?",
+    "plan": "Calls everyone who came three years ago, asks if they had work then, and who has stopped coming.",
+    "good": "Three years of experience without waiting.",
+    "cost": "Time on the phone.",
+    "bad": "Memories may be wrong or incomplete.",
+    "third": [
+      "Health.",
+      "A relative who is often ill may find it hard to keep a job and hard to travel."
+    ]
+  },
+  {
+    "who": "Big Cousin",
+    "think": "People without steady work can't afford to come.",
+    "ask": "From now on, will those without a job stop coming more often?",
+    "plan": "Starts with everyone at the next reunion, then calls all of them before each of the following two, coming or not, about work.",
+    "good": "You see what happens as it happens.",
+    "cost": "Patience through two more reunions.",
+    "bad": "Slow, people lose touch, and Grandma stays upset while you wait.",
+    "third": [
+      "Health.",
+      "A relative who is often ill may find it hard to keep a job and hard to travel."
+    ]
+  },
+  {
+    "who": "Little Cousin",
+    "think": "We only used the group chat. Maybe that is why.",
+    "ask": "Will a personal call, added to the text, bring more people?",
+    "plan": "Among those who missed, flips a coin: a text and a call, or a text only.",
+    "good": "A fair test that also tries a solution.",
+    "cost": "Time, and enough relatives in both groups.",
+    "bad": "Relatives talk, and some may feel left out.",
+    "third": [
+      "Closeness.",
+      "Was it the call, or were they already close? Without a coin flip, you cannot tell."
+    ],
+    "more": "Someone who got only the group text may stay away, and you might blame the text, when the real reason is that they were never close to the family. If Little Cousin chooses whom to call, he may pick the relatives he is closest to, who were likely to come anyway. The fix: flip a coin to decide who gets the call, so close and distant relatives have the same chance."
+  }
 ];
 
 const PEOPLE = [
-  { id: "A", design: "cross", idea: "Check the blood pressure of a random sample of students once this month and work out the percentage who are high.",
-    need: ["now", "cheap"], ok: [] },
-  { id: "B", design: "cc", idea: "Take students who have high blood pressure and students who do not, then ask both groups about their sleep, salt and energy drinks over the past year.",
-    need: ["cases", "cheap", "rare"], ok: [] },
-  { id: "C", design: "retro", idea: "Use health center records from three years ago to sort students by energy drink use, then see in later records who developed high blood pressure.",
-    need: ["records", "before", "cheap"], ok: [] },
-  { id: "D", design: "pro", idea: "Take students with normal blood pressure, record how they sleep now, and check them every year for three years.",
-    need: ["years", "before"], ok: [] },
-  { id: "E", design: "rct", idea: "Offer a cooking and exercise program to half of the volunteers, chosen by chance, and compare blood pressure later.",
-    need: ["assign", "cause"], ok: ["years", "before"] }
+  {
+    "id": "A",
+    "design": "cross",
+    "think": "First, how common is this?",
+    "ask": "How many students have high blood pressure right now?",
+    "idea": "Checks a random sample of students once this month and works out the percentage who are high.",
+    "need": [
+      "now",
+      "cheap"
+    ],
+    "ok": [],
+    "good": "You know how big the problem is today.",
+    "cost": "Nurses, blood pressure cuffs and a few weeks.",
+    "bad": "It will not say why."
+  },
+  {
+    "id": "B",
+    "design": "cc",
+    "think": "Sleeping too little raises blood pressure.",
+    "ask": "Was short sleep more common among students with high blood pressure?",
+    "idea": "Compares students who have high blood pressure with students who do not, asking both about their sleep over the past year.",
+    "need": [
+      "cases",
+      "cheap",
+      "rare"
+    ],
+    "ok": [],
+    "good": "An answer soon, using students already found.",
+    "cost": "Interviews and a few weeks.",
+    "bad": "Memory of sleep may be wrong, especially after being told your pressure is high.",
+    "third": [
+      "Stress.",
+      "A very stressed student may sleep less and also have higher blood pressure."
+    ]
+  },
+  {
+    "id": "C",
+    "design": "retro",
+    "think": "Sleeping too little raises blood pressure.",
+    "ask": "Of students with normal pressure three years ago, did short sleepers develop high blood pressure more often?",
+    "idea": "Uses health center forms from three years ago to sort students by sleep, then checks later records for high blood pressure.",
+    "need": [
+      "records",
+      "before",
+      "cheap"
+    ],
+    "ok": [],
+    "good": "Three years of follow up without waiting.",
+    "cost": "Permission to use records, and time to link them.",
+    "bad": "Only works if sleep was written down well.",
+    "third": [
+      "Stress.",
+      "A very stressed student may sleep less and also have higher blood pressure."
+    ]
+  },
+  {
+    "id": "D",
+    "design": "pro",
+    "think": "Sleeping too little raises blood pressure.",
+    "ask": "From now on, will short sleepers develop high blood pressure more often?",
+    "idea": "Starts with students who have normal blood pressure, records their sleep, and checks them every year for three years.",
+    "need": [
+      "years",
+      "before"
+    ],
+    "ok": [],
+    "good": "Sleep is recorded before any high blood pressure appears.",
+    "cost": "Three years, staff and funding.",
+    "bad": "Slow, and students graduate or drop out.",
+    "third": [
+      "Stress.",
+      "A very stressed student may sleep less and also have higher blood pressure."
+    ]
+  },
+  {
+    "id": "E",
+    "design": "rct",
+    "think": "A sleep program might bring the pressure down.",
+    "ask": "Will sleep coaching lower students' blood pressure?",
+    "idea": "Among volunteers, flips a coin: sleep coaching plus usual advice, or usual advice only. Compares blood pressure later.",
+    "need": [
+      "assign",
+      "cause"
+    ],
+    "ok": [
+      "years",
+      "before"
+    ],
+    "good": "A fair test that also tries a solution.",
+    "cost": "A coach, money and enough volunteers.",
+    "bad": "Some students may not follow the program, or may share it with friends.",
+    "third": [
+      "Motivation.",
+      "Was it the coaching, or were they already trying to be healthy?"
+    ],
+    "more": "If students choose whether to join, the most health minded may sign up, and they might have improved anyway. The fix: flip a coin, so motivated and less motivated students have the same chance of getting coaching."
+  }
 ];
 const SITUATIONS = {
   now: "You need to know how common it is right now",
@@ -123,16 +252,20 @@ const tabRow = (box, labels, show) => labels.forEach((t, i) => box.append(button
 })));
 const line = (label, text) => h("p", null, h("strong", null, label + " "), text);
 
-/* Family branches and quick check */
-FAMILY.forEach(f => $("family").append(h("article", null, h("h3", null, f.who + " asks"), h("p", { class: "ask" }, `"${f.ask}"`), line("Solution:", f.plan))));
-tabRow($("pick"), FAMILY.map(f => f.who), i => {
-  const f = FAMILY[i];
-  $("pickOut").replaceChildren(h("div", { class: "note" }, h("h3", null, `Trying ${f.who}'s idea`),
-    line("Advantage:", f.good), line("What it takes:", f.cost), line("Disadvantage:", f.bad)));
-});
-
-/* Health problem: five people and the situation test */
-PEOPLE.forEach(x => $("people").append(h("article", null, h("h3", null, "Person " + x.id), h("p", null, x.idea))));
+/* Cards and quick checks */
+function cards(boxId, rowId, outId, list, name, does) {
+  list.forEach(x => $(boxId).append(h("article", null, h("h3", null, name(x)),
+    line("Thinks:", `"${x.think}"`), line("Asks:", `"${x.ask}"`), line("Does:", x[does]))));
+  tabRow($(rowId), list.map(name), i => {
+    const x = list[i];
+    $(outId).replaceChildren(h("div", { class: "note" }, h("h3", null, `Trying ${name(x)}'s idea`),
+      line("Advantage:", x.good), line("What it takes:", x.cost), line("Disadvantage:", x.bad)),
+      x.third ? h("div", { class: "note warn" }, line("Watch for a third factor: " + x.third[0], x.third[1]),
+        x.more ? h("details", null, h("summary", null, "Tell me more"), h("p", null, x.more)) : null) : null);
+  });
+}
+cards("family", "pick", "pickOut", FAMILY, x => x.who, "plan");
+cards("people", "pickHealth", "pickHealthOut", PEOPLE, x => "Person " + x.id, "idea");
 const personRow = h("div", { class: "tabs" });
 const personView = h("div", { "aria-live": "polite" });
 $("test").append(personRow, personView);
