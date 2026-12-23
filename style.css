@@ -1,0 +1,56 @@
+:root{--green:#00693c;--orange:#f58025;--ink:#1d2420;--muted:#5d6862;--bg:#f5f7f4;--line:#d9e0da;--soft:#eaf5ee}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+header{background:var(--green);border-bottom:5px solid var(--orange);padding:12px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.brand{color:#fff;font-weight:700;font-size:1.25rem;text-decoration:none}
+nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+nav>a,.drop>button{color:#fff;text-decoration:none;font:inherit;background:none;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
+nav>a.on,nav>a:hover,.drop.open>button{background:rgba(255,255,255,.18)}
+.drop{position:relative}
+.menu{display:none;position:absolute;right:0;top:100%;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.15);min-width:250px;padding:6px;z-index:10}
+.drop.open .menu{display:block}
+.menu a,.menu span{display:block;padding:8px 12px;text-decoration:none;color:var(--ink);border-radius:6px}
+.menu a:hover,.menu a.on{background:var(--soft)}
+.menu span{color:var(--muted)}
+main{max-width:860px;margin:20px auto;padding:0 14px}
+.card,.hero{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;margin-bottom:18px}
+.hero{text-align:center;padding:44px 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+h1{font-size:1.75rem;line-height:1.25;margin-bottom:14px}
+h2{font-size:1.2rem;margin:18px 0 8px}
+.card>h2:first-child{margin-top:0}
+h3{font-size:1.05rem;margin:14px 0 6px}
+p{margin-bottom:12px}
+ul,ol{margin:0 0 12px 22px}
+a{color:var(--green)}
+.muted{color:var(--muted);font-size:.92rem}
+button,.button{display:inline-block;font:inherit;font-weight:600;cursor:pointer;border:2px solid var(--green);border-radius:10px;background:var(--green);color:#fff;padding:9px 16px;text-decoration:none}
+.ghost{background:#fff;color:var(--green)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,a:focus-visible,select:focus-visible,.chunk:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.row,.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tabs button{background:#fff;color:var(--green)}
+.tabs button.on{background:var(--green);color:#fff}
+.factors{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.factors div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--soft)}
+.factors strong{display:block}
+.scenario{border-left:5px solid var(--orange);background:#fff8f1;padding:16px;border-radius:0 10px 10px 0;margin:12px 0;font-size:1.05rem;line-height:2}
+mark,.clue{background:#ffe2c2;border-radius:4px;padding:2px 4px;color:inherit}
+button.clue{border:0;border-bottom:2px solid var(--orange);border-radius:4px;font:inherit;padding:1px 4px;color:var(--ink);text-align:left}
+button.clue.seen{background:#cdebd8;border-color:var(--green)}
+.chunk{cursor:pointer;border-radius:4px;padding:2px 1px;border-bottom:2px dotted #c9b8a6}
+.chunk:hover{background:#fdebd6}
+.chunk.picked{background:#cfe3ff;border-bottom:2px solid #3b6fb6}
+.chunk.right{background:#cdebd8;border-bottom:2px solid var(--green)}
+.chunk.missed{background:#ffe2c2;border-bottom:2px dashed var(--orange)}
+.chunk.wrong{background:#eee;text-decoration:line-through}
+.note{background:var(--soft);border-radius:10px;padding:12px 14px;margin:10px 0}
+.warn{background:#fff4e5;border:1px solid #f0c38a}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);width:32%}
+.match{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+select{font:inherit;width:100%;padding:8px;border-radius:8px;border:2px solid var(--line);margin-top:6px;background:#fff}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:20px}
+@media(max-width:560px){.card,.hero{padding:18px}h1{font-size:1.4rem}.menu{right:auto;left:-120px}}
